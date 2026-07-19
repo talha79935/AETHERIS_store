@@ -1,10 +1,15 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useCart } from '@/lib/context/CartContext';
+import Image from 'next/image';
 
 export default function ProductCard({ product }) {
   const cart = useCart();
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isHovering, setIsHovering] = useState(false);
 
   const {
     id,
@@ -19,6 +24,24 @@ export default function ProductCard({ product }) {
     rating,
     reviewCount
   } = product;
+
+  // Placeholder images with proper sizing
+  const productImages = [
+    `https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop`,
+    `https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop`,
+    `https://images.unsplash.com/photo-1487215078519-e21cc028cb29?w=500&h=500&fit=crop`,
+  ];
+
+  // Rotate images on hover
+  useEffect(() => {
+    if (!isHovering) return;
+    
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % productImages.length);
+    }, 800);
+
+    return () => clearInterval(interval);
+  }, [isHovering, productImages.length]);
 
   // Placeholder initials
   const initials = name
@@ -49,12 +72,40 @@ export default function ProductCard({ product }) {
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style={{ boxShadow: '0 10px 30px -10px rgba(102,252,241,0.2)' }} />
 
       {/* Image Area */}
-      <div className="aspect-[4/5] sm:aspect-square relative overflow-hidden bg-gradient-to-br from-[#1a1d25] to-[#252830] flex items-center justify-center">
-        {/* Placeholder text */}
-        <span className="text-4xl font-bold text-white/10 tracking-widest">{initials}</span>
+      <div 
+        className="aspect-[4/5] sm:aspect-square relative overflow-hidden bg-gradient-to-br from-[#1a1d25] to-[#252830] flex items-center justify-center"
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => {
+          setIsHovering(false);
+          setCurrentImageIndex(0);
+        }}
+      >
+        {/* Lazy-loaded Image with smooth transition */}
+        <motion.div
+          key={currentImageIndex}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
+          className="absolute inset-0"
+        >
+          <img
+            src={productImages[currentImageIndex]}
+            alt={`${name} - Image ${currentImageIndex + 1}`}
+            className="w-full h-full object-cover"
+            loading="lazy"
+            onLoad={() => setIsImageLoaded(true)}
+          />
+        </motion.div>
+
+        {/* Placeholder overlay while loading */}
+        {!isImageLoaded && (
+          <div className="absolute inset-0 bg-gradient-to-br from-[#1a1d25] to-[#252830] flex items-center justify-center">
+            <span className="text-4xl font-bold text-white/10 tracking-widest">{initials}</span>
+          </div>
+        )}
 
         {/* Badges */}
-        <div className="absolute top-4 left-4 flex flex-col gap-2">
+        <div className="absolute top-4 left-4 flex flex-col gap-2 z-20">
           {isFeatured && (
             <span className="bg-[#66FCF1] text-black text-xs font-bold px-3 py-1 rounded-full">
               Featured
@@ -67,8 +118,15 @@ export default function ProductCard({ product }) {
           )}
         </div>
 
+        {/* Image count indicator */}
+        {productImages.length > 1 && isHovering && (
+          <div className="absolute top-4 right-4 z-20 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full text-white text-xs font-medium">
+            {currentImageIndex + 1} / {productImages.length}
+          </div>
+        )}
+
         {/* Quick Add Overlay */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out">
+        <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-20">
           <button
             onClick={handleQuickAdd}
             className="w-full bg-[#66FCF1] hover:bg-[#45e8d9] text-black font-semibold py-3 rounded-xl transition-colors duration-200 shadow-[0_0_15px_rgba(102,252,241,0.3)]"

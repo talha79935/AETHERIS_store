@@ -66,14 +66,27 @@ export default function CartDrawer() {
                   </button>
                 </div>
               ) : (
-                <div className="space-y-6">
-                  {cart.items.map((item) => (
-                    <div key={item.id} className="flex gap-4 group">
+                <motion.div 
+                  className="space-y-6"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
+                  {cart.items.map((item, index) => (
+                    <motion.div 
+                      key={item.id} 
+                      className="flex gap-4 group"
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                    >
                       {/* Product image placeholder */}
-                      <div className="w-20 h-20 rounded-xl flex-shrink-0 bg-gradient-to-br from-[#1a1d25] to-[#252830] flex items-center justify-center">
-                        <span className="text-[#66FCF1]/30 text-xs font-bold">
-                          {item.name?.split(' ').map(w => w[0]).join('').slice(0, 3)}
-                        </span>
+                      <div className="w-20 h-20 rounded-xl flex-shrink-0 bg-gradient-to-br from-[#1a1d25] to-[#252830] flex items-center justify-center overflow-hidden">
+                        <img
+                          src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&h=200&fit=crop"
+                          alt={item.name}
+                          className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity"
+                          loading="lazy"
+                        />
                       </div>
                       <div className="flex-1 min-w-0 flex flex-col justify-between">
                         <div className="flex justify-between items-start gap-2">
@@ -115,9 +128,9 @@ export default function CartDrawer() {
                           </span>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
-                </div>
+                </motion.div>
               )}
             </div>
 
