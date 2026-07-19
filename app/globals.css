@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0B0C10;
+  --color-dark-surface: #13151a;
+  --color-card: #1a1d25;
+  --color-titanium-white: #FFFFFF;
+  --color-off-white: #C5C6C7;
+  --color-cyan-muted: #66FCF1;
+  --color-gold-accent: #D4A843;
+  --color-danger-red: #ef4444;
+
+  --font-syne: var(--font-syne), 'Syne', sans-serif;
+  --font-inter: var(--font-inter), 'Inter', sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-slide-up: slide-up 0.5s ease-out forwards;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 15px rgba(102, 252, 241, 0.4); }
+    50% { opacity: 0.8; box-shadow: 0 0 5px rgba(102, 252, 241, 0.1); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+@utility glow-cyan {
+  box-shadow: 0 0 15px rgba(102, 252, 241, 0.5);
+}
+
+@utility glow-gold {
+  box-shadow: 0 0 15px rgba(212, 168, 67, 0.5);
+}
+
+@utility text-gradient {
+  background: linear-gradient(to right, #66FCF1, #D4A843);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0B0C10;
+  color: #C5C6C7;
+  font-family: var(--font-inter), 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-syne), 'Syne', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0C10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #66FCF1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A843;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(102, 252, 241, 0.3);
+  color: #FFFFFF;
+}
